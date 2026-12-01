@@ -73,9 +73,20 @@ DATA_03 = \
 	data/raw/03/2019-04-20-rrc00-rrc23-aw.csv.zst \
 	data/raw/03/2019-04-20-rrc00-rib.csv.zst
 
-## Download raw datasets (data/raw/01, data/raw/02 and data/raw/03)
+DATA_05 = \
+	data/raw/05/201905221400.pcap.gz \
+	data/raw/05/fullbogons-ipv4-2023.txt \
+	data/raw/05/fullbogons-ipv4.txt \
+	data/raw/05/fullbogons-ipv6-2023.txt \
+	data/raw/05/fullbogons-ipv6.txt \
+	data/raw/05/packet-headers-201905221400.pcap.csv.gz \
+	data/raw/05/ribs.rrc00.2019-05-22.csv.gz \
+	data/raw/05/ribs.rrc00.2023-10-23.csv.gz \
+	data/raw/05/service-names-port-numbers.csv
+
+## Download raw datasets (data/raw/01, 02, 03 and 05)
 .PHONY: data
-data: $(DATA_01) $(DATA_02) $(DATA_03)
+data: $(DATA_01) $(DATA_02) $(DATA_03) $(DATA_05)
 
 data/raw/01/%:
 	@mkdir -p $(@D)
@@ -88,6 +99,10 @@ data/raw/02/%:
 data/raw/03/%:
 	@mkdir -p $(@D)
 	curl -fL --retry 3 -C - -o $@.part $(S3_BASE_URL)/03/$* && mv $@.part $@
+
+data/raw/05/%:
+	@mkdir -p $(@D)
+	curl -fL --retry 3 -C - -o $@.part $(S3_BASE_URL)/05/$* && mv $@.part $@
 
 
 #################################################################################
